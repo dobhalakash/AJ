@@ -1,0 +1,25 @@
+<section class="section" aria-labelledby="featured-title">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Top Picks</div>
+    <h2 class="section-title" id="featured-title">FEATURED <span class="gold">GEAR</span></h2>
+  </div>
+  <div class="carousel-container fade-in">
+    <div class="carousel-track" [style.transform]="'translateX(-' + offset() + 'px)'">
+      @for (p of products; track p.id) {
+        <div class="carousel-card">
+          <div class="featured-card-img">{{ p.emoji }}</div>
+          <div class="featured-card-cat">{{ p.cat }}</div>
+          <div class="featured-card-name">{{ p.name }}</div>
+          <div class="featured-card-price">₹{{ p.price.toLocaleString('en-IN') }}</div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-add-cart" style="flex:1;" (click)="addToCart(p)">Add to Cart</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" (click)="slide(-1)" aria-label="Previous">‹</button>
+    <button class="carousel-btn" (click)="slide(1)" aria-label="Next">›</button>
+  </div>
+</section>

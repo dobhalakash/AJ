@@ -1,0 +1,30 @@
+<nav id="navbar" [class.scrolled]="scrolled()">
+  <div class="nav-logo" (click)="navigate('home')">
+    <div class="nav-logo-icon">AJ</div>
+    <span class="nav-logo-text"><span>AJ</span> SPORTS</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a (click)="navigate('home')" [class.active]="isActive('home')">Home</a></li>
+    <li><a (click)="navigate('shop')" [class.active]="isActive('shop')">Shop</a></li>
+    <li><a (click)="navigate('contact')" [class.active]="isActive('contact')">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-cart" (click)="cart.toggle()" aria-label="Shopping cart">
+      🛒
+      <span class="cart-badge">{{ cart.totalQty() }}</span>
+    </button>
+    <button class="btn-primary" (click)="navigate('shop')"><span>Shop Now</span></button>
+    <button class="nav-hamburger" (click)="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" [class.open]="mobileOpen()">
+  <a (click)="navigate('home')">Home</a>
+  <a (click)="navigate('shop')">Shop</a>
+  <a (click)="navigate('contact')">Contact</a>
+</div>

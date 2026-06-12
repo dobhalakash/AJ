@@ -1,0 +1,21 @@
+<section class="section" aria-labelledby="testimonials-title">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Reviews</div>
+    <h2 class="section-title" id="testimonials-title">WHAT <span class="gold">CHAMPIONS</span> SAY</h2>
+  </div>
+  <div class="testimonials-grid fade-in">
+    @for (t of testimonials; track t.name) {
+      <div class="testimonial-card">
+        <div class="testimonial-stars">{{ stars(t.rating) }}</div>
+        <p class="testimonial-text">"{{ t.text }}"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">{{ t.initials }}</div>
+          <div>
+            <div class="author-name">{{ t.name }}</div>
+            <div class="author-role">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

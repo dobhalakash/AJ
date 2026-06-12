@@ -1,0 +1,74 @@
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" [style.width.%]="scrollProgress"></div>
+
+<app-navbar></app-navbar>
+
+<!-- HOME PAGE -->
+@if (nav.page() === 'home') {
+  <div class="page active">
+    <app-hero></app-hero>
+    <app-featured-carousel></app-featured-carousel>
+    <div class="section-divider"></div>
+    <app-brand-story></app-brand-story>
+    <div class="section-divider"></div>
+    <app-testimonials></app-testimonials>
+    <app-footer></app-footer>
+  </div>
+}
+
+<!-- SHOP PAGE -->
+@if (nav.page() === 'shop') {
+  <div class="page active" style="padding-top:72px;">
+    <app-shop></app-shop>
+  </div>
+}
+
+<!-- CONTACT PAGE -->
+@if (nav.page() === 'contact') {
+  <div class="page active" style="padding-top:72px;">
+    <app-contact></app-contact>
+  </div>
+}
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" [class.open]="cart.isOpen()" (click)="cart.close()"></div>
+<div class="cart-drawer" [class.open]="cart.isOpen()">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <button class="cart-close" (click)="cart.close()">✕</button>
+  </div>
+  <div class="cart-items">
+    @if (cart.items().length === 0) {
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <div class="cart-empty-text">Your cart is empty.<br><span style="font-size:13px; color:var(--gray2);">Add some champion gear!</span></div>
+      </div>
+    }
+    @for (item of cart.items(); track item.id) {
+      <div class="cart-item">
+        <div class="cart-item-img">{{ item.emoji }}</div>
+        <div>
+          <div class="cart-item-name">{{ item.name }}</div>
+          <div class="cart-item-price">₹{{ item.price.toLocaleString('en-IN') }} × {{ item.qty }}</div>
+        </div>
+        <button class="cart-item-remove" (click)="cart.remove(item.id)">✕</button>
+      </div>
+    }
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount">₹{{ cart.totalPrice().toLocaleString('en-IN') }}</span>
+    </div>
+    <button class="form-submit" (click)="cart.checkout()">Checkout →</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" [class.show]="toast.toast().visible">
+  <div class="toast-icon">✅</div>
+  <div>
+    <div class="toast-text">{{ toast.toast().text }}</div>
+    <div class="toast-sub">{{ toast.toast().sub }}</div>
+  </div>
+</div>

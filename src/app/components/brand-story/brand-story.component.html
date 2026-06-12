@@ -1,0 +1,27 @@
+<section class="brand-story" id="brand-section" aria-labelledby="brand-title">
+  <div class="section" style="padding-top:80px; padding-bottom:80px;">
+    <div class="brand-story-grid">
+      <div class="brand-story-visual fade-in" aria-hidden="true">
+        <div class="brand-hex-grid">
+          @for (item of hexItems; track item) {
+            <div class="hex-cell">{{ item }}</div>
+          }
+        </div>
+      </div>
+      <div class="brand-story-content fade-in">
+        <h2 id="brand-title">THE <span class="gold">AJ</span> STORY</h2>
+        <p>Founded in the heart of Nagpur, AJ Sports was born from a single passion — equipping every athlete with gear that doesn't compromise. One man. One vision. Unlimited determination.</p>
+        <p>We source premium English and Kashmir willow, partner with the finest manufacturers, and hand-select every product in our lineup. When you carry AJ Sports gear, you carry the spirit of a champion.</p>
+        <div class="brand-pillars">
+          @for (pillar of pillars; track pillar.title) {
+            <div class="pillar">
+              <div class="pillar-icon">{{ pillar.icon }}</div>
+              <div class="pillar-title">{{ pillar.title }}</div>
+              <div class="pillar-text">{{ pillar.text }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

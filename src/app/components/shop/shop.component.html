@@ -1,0 +1,89 @@
+<div class="shop-hero">
+  <div class="section" style="padding-top:40px; padding-bottom:20px;">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Our Collection</div>
+      <h1 class="section-title">PREMIUM <span class="gold">GEAR</span></h1>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:40px;">
+  <!-- Filter & Sort Bar -->
+  <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:36px;">
+    <div class="categories-strip" style="margin-bottom:0;">
+      @for (cat of categories; track cat) {
+        <button class="cat-btn" [class.active]="activeCategory() === cat" (click)="setCategory(cat)">
+          {{ cat === 'all' ? 'All Products' : cat.charAt(0).toUpperCase() + cat.slice(1) }}
+        </button>
+      }
+    </div>
+    <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+      <span style="font-family:var(--font-cond); font-size:13px; color:var(--gray); letter-spacing:1px;">
+        {{ filteredProducts().length }} Products
+      </span>
+      <select class="form-control" style="width:180px;" [(ngModel)]="$any(sortValue)" (ngModelChange)="sortValue.set($event)">
+        <option value="">Sort By</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="newest">Newest First</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid fade-in">
+    @if (filteredProducts().length === 0) {
+      <div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--gray)">
+        <div style="font-size:48px;margin-bottom:16px;">🔍</div>
+        <div style="font-family:var(--font-cond);font-size:20px;">No products found</div>
+      </div>
+    }
+    @for (product of filteredProducts(); track product.id) {
+      <app-product-card
+        [product]="product"
+        (addToCart)="addToCart($event)"
+        (quickView)="openQuickView($event)"
+        (wishlist)="wishlist($event)">
+      </app-product-card>
+    }
+  </div>
+</div>
+
+<!-- Quick View Modal -->
+@if (qv) {
+  <div class="modal-overlay open" id="quickViewModal" (click)="closeQuickView($event)">
+    <div class="modal-box">
+      <button class="modal-close" (click)="quickViewProduct.set(null)">✕</button>
+      <div class="modal-grid">
+        <div class="modal-img">{{ qv.emoji }}</div>
+        <div>
+          <div class="modal-cat">
+            {{ qv.cat }}
+            @if (qv.badge) { • <span style="color:var(--red)">{{ qv.badge.toUpperCase() }}</span> }
+          </div>
+          <h3 class="modal-name">{{ qv.name }}</h3>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <span style="color:var(--gold);font-size:14px;">{{ getStars(qv.rating) }}</span>
+            <span style="font-size:13px;color:var(--gray)">({{ qv.reviews }} reviews)</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;">
+            <div class="modal-price">₹{{ qv.price.toLocaleString('en-IN') }}</div>
+            @if (qv.oldPrice) {
+              <div style="color:var(--gray);font-size:14px;text-decoration:line-through">₹{{ qv.oldPrice.toLocaleString('en-IN') }}</div>
+            }
+            @if (getDiscount(qv)) {
+              <div style="background:var(--red);color:white;font-family:var(--font-cond);font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;">{{ getDiscount(qv) }}% OFF</div>
+            }
+          </div>
+          <p class="modal-desc">{{ qv.desc }}</p>
+          <div style="display:flex;gap:10px;">
+            <button class="btn-add-cart" style="flex:1;" (click)="addToCart(qv); quickViewProduct.set(null)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<app-footer></app-footer>
